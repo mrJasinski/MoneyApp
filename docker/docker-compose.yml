@@ -1,0 +1,51 @@
+#services:
+#  postgres:
+#    image: postgres:17
+#    container_name: moneyApp-db
+#    environment:
+#      POSTGRES_DB: moneyApp
+#      POSTGRES_USER: admin
+#      POSTGRES_PASSWORD: moneypasswd
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U admin -d moneyApp"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 5
+#
+#  moneyapp:
+#    build: .
+#    container_name: moneyapp
+#    ports:
+#      - "8080:8080"
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/moneyApp
+#      SPRING_DATASOURCE_USERNAME: admin
+#      SPRING_DATASOURCE_PASSWORD: moneypasswd
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#
+#volumes:
+#  postgres_data:
+
+services:
+  app:
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+#    depends_on:
+#      db:
+#        condition: service_healthy
+#
+#  db:
+#    image: postgres:17-alpine
+#    restart: unless-stopped
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+#      interval: 10s
+#      timeout: 5s
+#      retries: 5
